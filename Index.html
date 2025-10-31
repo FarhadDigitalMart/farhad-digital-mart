@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farhad Digital Mart - Complete System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2874f0;
+            --secondary: #fb641b;
+            --light: #f1f3f6;
+            --dark: #212121;
+            --white: #ffffff;
+            --success: #388e3c;
+            --danger: #f44336;
+            --warning: #ff9800;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Login Styles */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary), #1e5bc9);
+        }
+
+        .login-box {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary);
+            font-size: 28px;
+        }
+
+        .login-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #f5f5f5;
+        }
+
+        .login-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .login-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #1e5bc9;
+        }
+
+        .btn-success {
+            background: var(--success);
+        }
+
+        .btn-success:hover {
+            background: #2e7d32;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: #e55a14;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+        }
+
+        /* Main App Styles */
+        .main-app {
+            display: none;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-name {
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        /* Admin Panel Styles */
+        .admin-panel {
+            background: var(--white);
+            margin: 20px 0;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .admin-title {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--primary);
+            font-size: 24px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Customer Website Styles */
+        .customer-website {
+            display: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .hero-slider {
+            background: linear-gradient(to right, #ff9a00, #ff6a00);
+            border-radius: 15px;
+            padding: 40px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 60%;
+        }
+
+        .hero-content h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .hero-content p {
+            margin-bottom: 25px;
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--danger);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .product-image {
+            height: 220px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            height: 40px;
+            overflow: hidden;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            color: var(--success);
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .product-original-price {
+            color: #999;
+            text-decoration: line-through;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .product-discount {
+            color: var(--danger);
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .product-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 12px;
+            height: 40px;
+            overflow: hidden;
+            line-height: 1.4;
+        }
+
+        .product-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .product-rating {
+            color: #ff9f00;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .rating-count {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .edit-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .delete-btn {
+            background: var(--danger);
+            color: white;
+        }
+
+        .add-to-cart {
+            background: var(--primary);
+            color: white;
+        }
+
+        .add-to-cart:hover {
+            background: #1e5bc9;
+        }
+
+        .buy-now {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .buy-now:hover {
+            background: #e55a14;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 18px;
+            text-align: center;
+            background: #f8f9fa;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Image Preview */
+        .image-preview {
+            width: 100%;
+            height: 180px;
+            background: #f8f9fa;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+
+        .image-preview:hover {
+            border-color: var(--primary);
+        }
+
+        .image-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* Search Bar */
+        .search-bar {
+            display: flex;
+            margin: 25px 0;
+            background: var(--white);
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 15px 25px;
+            border: none;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-bar button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 30px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-bar button:hover {
+            background: #1e5bc9;
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            gap: 15px;
+            margin: 25px 0;
+            overflow-x: auto;
+            padding: 15px 0;
+            scrollbar-width: none;
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-btn {
+            background: var(--white);
+            border: 2px solid #e0e0e0;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .category-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #25D366;
+            color: white;
+            padding: 18px;
+            border-radius: 50%;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 65px;
+            height: 65px;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float i {
+            font-size: 28px;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .review-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .review-author {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .review-text {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0 25px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid #444;
+            font-size: 13px;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .hero-slider {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 20px;
+            }
+            
+            .hero-content {
+                max-width: 100%;
+                margin-bottom: 20px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .login-box {
+                margin: 20px;
+                padding: 30px 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+            
+            .categories {
+                gap: 10px;
+            }
+            
+            .category-btn {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Section -->
+    <div id="login-section" class="login-container">
+        <div class="login-box">
+            <div class="logo" style="justify-content: center; margin-bottom: 10px;">
+                <i class="fas fa-shopping-bag"></i>
+                <span>Farhad Digital Mart</span>
+            </div>
+            <h2 class="login-title">Welcome Back</h2>
+            
+            <div class="login-tabs">
+                <button class="login-tab active" onclick="switchLoginTab('customer')">Customer</button>
+                <button class="login-tab" onclick="switchLoginTab('admin')">Admin</button>
+            </div>
+
+            <!-- Customer Login -->
+            <div id="customer-login" class="login-form">
+                <div class="form-group">
+                    <label for="customer-email">Email or Phone</label>
+                    <input type="text" id="customer-email" placeholder="Enter your email or phone">
+                </div>
+                <div class="form-group">
+                    <label for="customer-password">Password</label>
+                    <input type="password" id="customer-password" placeholder="Enter your password">
+                </div>
+                <button class="btn btn-secondary" onclick="customerLogin()">
+                    <i class="fas fa-sign-in-alt"></i> Customer Login
+                </button>
+                <div style="text-align: center; margin-top: 15px;">
+                    <a href="#" style="color: var(--primary); text-decoration: none;">Create New Account</a>
+                </div>
+            </div>
+
+            <!-- Admin Login -->
+            <div id="admin-login" class="login-form" style="display: none;">
+                <div class="form-group">
+                    <label for="admin-username">Username</label>
+                    <input type="text" id="admin-username" placeholder="Enter admin username">
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Password</label>
+                    <input type="password" id="admin-password" placeholder="Enter admin password">
+                </div>
+                <button class="btn btn-success" onclick="adminLogin()">
+                    <i class="fas fa-lock"></i> Admin Login
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" class="main-app">
+        <!-- Header -->
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-shopping-bag"></i>
+                        Farhad Digital Mart
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name" id="user-display-name">Welcome User</span>
+                        <button class="logout-btn" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Admin Panel -->
+        <div id="admin-panel" class="container">
+            <div class="admin-panel">
+                <h2 class="admin-title">Admin Panel - Product Management</h2>
+                
+                <!-- Tabs -->
+                <div class="tabs">
+                    <button class="tab active" onclick="openTab('add-product')">Add Product</button>
+                    <button class="tab" onclick="openTab('manage-products')">Manage Products</button>
+                    <button class="tab" onclick="openTab('view-analytics')">View Analytics</button>
+                </div>
+
+                <!-- Add Product Tab -->
+                <div id="add-product" class="tab-content active">
+                    <form id="product-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="product-name">Product Name</label>
+                                <input type="text" id="product-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="product-category">Category</label>
+                                <select id="product-category">
+                                    <option value="cosmetics">Cosmetics</option>
+                                    <option value="shoes">Shoes</option>
+                                    <option value="mobiles">Mobiles</option>
+                                    <option value="electronics">Electronics</option>
+                                    <option value="fashion">Fashion</option>
+                                    <option value="home">Home & Living</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="product-price">Price (Rs.)</label>
+                                <input type="number" id="product-price" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="product-original-price">Original Price (Rs.)</label>
+                                <input type="number" id="product-original-price">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-description">Description</label>
+                            <textarea id="product-description" placeholder="Enter product description..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-image">Product Image</label>
+                            <input type="file" id="product-image" accept="image/*">
+                            <div class="image-preview" id="image-preview">
+                                <span>Image Preview</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-plus"></i> Add Product
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Manage Products Tab -->
+                <div id="manage-products" class="tab-content">
+                    <div class="products-grid" id="admin-products-container">
+                        <!-- Products will be added here dynamically -->
+                    </div>
+                </div>
+
+                <!-- Analytics Tab -->
+                <div id="view-analytics" class="tab-content">
+                    <div style="text-align: center; padding: 40px;">
+                        <h3 style="color: var(--primary); margin-bottom: 20px;">Sales Analytics</h3>
+                        <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                            <p style="color: #666; font-size: 16px;">Total Products: <strong id="total-products">0</strong></p>
+                            <p style="color: #666; font-size: 16px;">Total Sales: <strong id="total-sales">Rs. 0</strong></p>
+                            <p style="color: #666; font-size: 16px;">Customer Reviews: <strong id="total-reviews">0</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Website -->
+        <div id="customer-website" class="customer-website container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-slider">
+                    <div class="hero-content">
+                        <h1>Welcome to Farhad Digital Mart</h1>
+                        <p>Discover amazing products at unbeatable prices. Shop with confidence and get the best deals!</p>
+                        <button class="btn btn-secondary">Start Shopping</button>
+                    </div>
+                    <div class="hero-image">
+                        <i class="fas fa-shopping-bag" style="font-size: 100px; opacity: 0.7;"></i>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search for products, brands and more...">
+                <button onclick="searchProducts()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+
+            <!-- Categories -->
+            <div class="categories">
+                <button class="category-btn active" onclick="filterProducts('all')">All Products</button>
+                <button class="category-btn" onclick="filterProducts('cosmetics')">Cosmetics</button>
+                <button class="category-btn" onclick="filterProducts('shoes')">Shoes</button>
+                <button class="category-btn" onclick="filterProducts('mobiles')">Mobiles</button>
+                <button class="category-btn" onclick="filterProducts('electronics')">Electronics</button>
+                <button class="category-btn" onclick="filterProducts('fashion')">Fashion</button>
+                <button class="category-btn" onclick="filterProducts('home')">Home & Living</button>
+            </div>
+
+            <!-- Products Grid -->
+            <h2 style="margin: 30px 0 20px; color: var(--primary); font-size: 24px;">Featured Products</h2>
+            <div class="products-grid" id="customer-products-container">
+                <!-- Products will be added here dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/923447807469" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Default admin credentials
+        const ADMIN_CREDENTIALS = {
+            username: "admin",
+            password: "admin123"
+        };
+
+        // Current user and products
+        let currentUser = null;
+        let products = JSON.parse(localStorage.getItem('products')) || [];
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        // Switch between login tabs
+        function switchLoginTab(type) {
+            document.querySelectorAll('.login-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            document.getElementById('customer-login').style.display = type === 'customer' ? 'block' : 'none';
+            document.getElementById('admin-login').style.display = type === 'admin' ? 'block' : 'none';
+        }
+
+        // Customer Login
+        function customerLogin() {
+            const email = document.getElementById('customer-email').value;
+            const password = document.getElementById('customer-password').value;
+
+            if (!email || !password) {
+                alert('Please enter both email and password');
+                return;
+            }
+
+            currentUser = {
+                type: 'customer',
+                email: email,
+                name: 'Customer User'
+            };
+
+            showMainApp();
+        }
+
+        // Admin Login
+        function adminLogin() {
+            const username = document.getElementById('admin-username').value;
+            const password = document.getElementById('admin-password').value;
+
+            if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                currentUser = {
+                    type: 'admin',
+                    username: username,
+                    name: 'Admin User'
+                };
+                showMainApp();
+            } else {
+                alert('Invalid admin credentials!');
+            }
+        }
+
+        // Show main application
+        function showMainApp() {
+            document.getElementById('login-section').style.display = 'none';
+            document.getElementById('main-app').style.display = 'block';
+            
+            const userDisplayName = document.getElementById('user-display-name');
+            userDisplayName.textContent = `Welcome, ${currentUser.name}`;
+
+            if (currentUser.type === 'admin') {
+                document.getElementById('admin-panel').style.display = 'block';
+                document.getElementById('customer-website').style.display = 'none';
+                displayAdminProducts();
+                updateAnalytics();
+            } else {
+                document.getElementById('admin-panel').style.display = 'none';
+                document.getElementById('customer-website').style.display = 'block';
+                displayCustomerProducts();
+            }
+        }
+
+        // Logout
+        function logout() {
+            currentUser = null;
+            document.getElementById('main-app').style.display = 'none';
+            document.getElementById('login-section').style.display = 'flex';
+            
+            // Reset login forms
+            document.getElementById('customer-email').value = '';
+            document.getElementById('customer-password').value = '';
+            document.getElementById('admin-username').value = '';
+            document.getElementById('admin-password').value = '';
+        }
+
+        // Tab functionality
+        function openTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show current tab
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+
+            if (tabName === 'view-analytics') {
+                updateAnalytics();
+            }
+        }
+
+        // Update analytics
+        function updateAnalytics() {
+            document.getElementById('total-products').textContent = products.length;
+            
+            const totalSales = products.reduce((sum, product) => {
+                return sum + (parseInt(product.sales) || 0);
+            }, 0);
+            document.getElementById('total-sales').textContent = `Rs. ${totalSales.toLocaleString()}`;
+            
+            const totalReviews = products.reduce((sum, product) => {
+                return sum + (parseInt(product.reviewCount) || 0);
+            }, 0);
+            document.getElementById('total-reviews').textContent = totalReviews;
+        }
+
+        // Image preview functionality
+        document.getElementById('product-image').addEventListener('change', function(e) {
+            const preview = document.getElementById('image-preview');
+            const file = e.target.files[0];
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Form submission
+        document.getElementById('product-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('product-name').value;
+            const price = document.getElementById('product-price').value;
+            const originalPrice = document.getElementById('product-original-price').value;
+            const description = document.getElementById('product-description').value;
+            const category = document.getElementById('product-category').value;
+            const imageInput = document.getElementById('product-image');
+            
+            if (!imageInput.files[0]) {
+                alert('Please select an image for the product.');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const discount = originalPrice ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0;
+                const sales = Math.floor(Math.random() * 100) + 1;
+                const reviewCount = Math.floor(Math.random() * 50) + 1;
+                const rating = (Math.random() * 2 + 3).toFixed(1); // Random rating between 3.0 and 5.0
+
+                const product = {
+                    id: Date.now(),
+                    name: name,
+                    price: 'Rs. ' + parseInt(price).toLocaleString(),
+                    originalPrice: originalPrice ? 'Rs. ' + parseInt(originalPrice).toLocaleString() : null,
+                    discount: discount > 0 ? discount + '% OFF' : null,
+                    description: description,
+                    category: category,
+                    image: e.target.result,
+                    sales: sales,
+                    reviewCount: reviewCount,
+                    rating: parseFloat(rating),
+                    reviews: generateSampleReviews(reviewCount)
+                };
+                
+                products.push(product);
+                localStorage.setItem('products', JSON.stringify(products));
+                
+                document.getElementById('product-form').reset();
+                document.getElementById('image-preview').innerHTML = '<span>Image Preview</span>';
+                
+                alert('Product added successfully!');
+                openTab('manage-products');
+                displayAdminProducts();
+                updateAnalytics();
+            };
+            reader.readAsDataURL(imageInput.files[0]);
+        });
+
+        // Generate sample reviews
+        function generateSampleReviews(count) {
+            const reviews = [];
+            const sampleNames = ['Ali Khan', 'Sara Ahmed', 'Usman Malik', 'Fatima Raza', 'Bilal Hassan', 'Ayesha Noor'];
+            const sampleTexts = [
+                'Great product! Very satisfied with the quality.',
+                'Fast delivery and good packaging.',
+                'Value for money. Would recommend!',
+                'Product matches the description. Happy with purchase.',
+                'Good quality and reasonable price.',
+                'Excellent service and product quality.'
+            ];
+
+            for (let i = 0; i < count && i < 6; i++) {
+                reviews.push({
+                    author: sampleNames[i],
+                    text: sampleTexts[i],
+                    rating: Math.floor(Math.random() * 2) + 4 // 4 or 5 stars
+                });
+            }
+            return reviews;
+        }
+
+        // Display products in admin panel
+        function displayAdminProducts() {
+            const container = document.getElementById('admin-products-container');
+            container.innerHTML = '';
+            
+            if (products.length === 0) {
+                container.innerHTML = '<p style="text-align: center; width: 100%; padding: 40px; color: #666;">No products added yet.</p>';
+                return;
+            }
+            
+            products.forEach((product, index) => {
+                const productCard = `
+                    <div class="product-card">
+                        ${product.discount ? '<div class="product-badge">' + product.discount + '</div>' : ''}
+                        <div class="product-image">
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-title">${product.name}</div>
+                            <div class="product-price">${product.price}</div>
+                            ${product.originalPrice ? '<div class="product-original-price">' + product.originalPrice + '</div>' : ''}
+                            <div class="product-description">${product.description}</div>
+                            <div class="product-stats">
+                                <span>Sales: ${product.sales}</span>
+                                <span>Reviews: ${product.reviewCount}</span>
+                            </div>
+                            <div class="product-rating">
+                                ${getStarRating(product.rating)}
+                                <span class="rating-count">(${product.reviewCount})</span>
+                            </div>
+                            <div class="product-actions">
+                                <button class="action-btn edit-btn" onclick="editProduct(${index})">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="action-btn delete-btn" onclick="deleteProduct(${index})">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += productCard;
+            });
+        }
+
+        // Display products in customer website
+        function displayCustomerProducts() {
+            const container = document.getElementById('customer-products-container');
+            container.innerHTML = '';
+            
+            let filteredProducts = products;
+            
+            // Apply category filter
+            if (currentFilter !== 'all') {
+                filteredProducts = products.filter(product => product.category === currentFilter);
+            }
+            
+            // Apply search filter
+            if (currentSearch) {
+                filteredProducts = filteredProducts.filter(product => 
+                    product.name.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                    product.description.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                    product.category.toLowerCase().includes(currentSearch.toLowerCase())
+                );
+            }
+            
+            if (filteredProducts.length === 0) {
+                container.innerHTML = '<p style="text-align: center; width: 100%; padding: 40px; color: #666;">No products found matching your criteria.</p>';
+                return;
+            }
+            
+            filteredProducts.forEach((product, index) => {
+                const productCard = `
+                    <div class="product-card">
+                        ${product.discount ? '<div class="product-badge">' + product.discount + '</div>' : ''}
+                        <div class="product-image">
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-title">${product.name}</div>
+                            <div class="product-price">${product.price}</div>
+                            ${product.originalPrice ? '<div class="product-original-price">' + product.originalPrice + '</div>' : ''}
+                            ${product.discount ? '<div class="product-discount">' + product.discount + '</div>' : ''}
+                            <div class="product-description">${product.description}</div>
+                            <div class="product-stats">
+                                <span>${product.sales}+ sold</span>
+                                <span>${product.reviewCount} reviews</span>
+                            </div>
+                            <div class="product-rating">
+                                ${getStarRating(product.rating)}
+                                <span class="rating-count">(${product.reviewCount})</span>
+                            </div>
+                            ${product.reviews && product.reviews.length > 0 ? `
+                                <div class="reviews-section">
+                                    <div style="font-size: 12px; color: #666; margin-bottom: 8px;">Recent Reviews:</div>
+                                    ${product.reviews.slice(0, 2).map(review => `
+                                        <div class="review-item">
+                                            <div class="review-author">${review.author}</div>
+                                            <div class="review-text">"${review.text}"</div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                            <div class="product-actions">
+                                <button class="action-btn add-to-cart" onclick="addToCart(${index})">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                                <button class="action-btn buy-now" onclick="buyNow(${index})">
+                                    <i class="fas fa-bolt"></i> Buy Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += productCard;
+            });
+        }
+
+        // Get star rating HTML
+        function getStarRating(rating) {
+            const fullStars = Math.floor(rating);
+            const halfStar = rating % 1 >= 0.5;
+            const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+            
+            let stars = '';
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star"></i>';
+            }
+            if (halfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            }
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star"></i>';
+            }
+            return stars;
+        }
+
+        // Delete product
+        function deleteProduct(index) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                products.splice(index, 1);
+                localStorage.setItem('products', JSON.stringify(products));
+                displayAdminProducts();
+                displayCustomerProducts();
+                updateAnalytics();
+            }
+        }
+
+        // Edit product
+        function editProduct(index) {
+            const product = products[index];
+            document.getElementById('product-name').value = product.name;
+            document.getElementById('product-price').value = product.price.replace('Rs. ', '').replace(/,/g, '');
+            document.getElementById('product-original-price').value = product.originalPrice ? product.originalPrice.replace('Rs. ', '').replace(/,/g, '') : '';
+            document.getElementById('product-description').value = product.description;
+            document.getElementById('product-category').value = product.category;
+            
+            document.getElementById('image-preview').innerHTML = `<img src="${product.image}" alt="Preview">`;
+            
+            openTab('add-product');
+            deleteProduct(index);
+        }
+
+        // Filter products by category
+        function filterProducts(category) {
+            currentFilter = category;
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            displayCustomerProducts();
+        }
+
+        // Search products
+        function searchProducts() {
+            currentSearch = document.getElementById('search-input').value;
+            displayCustomerProducts();
+        }
+
+        // Add to cart functionality
+        function addToCart(index) {
+            const product = products[index];
+            alert(`"${product.name}" has been added to your cart!`);
+        }
+
+        // Buy now functionality
+        function buyNow(index) {
+            const product = products[index];
+            const message = `Hello! I want to buy this product from Farhad Digital Mart:\n\nProduct: ${product.name}\nPrice: ${product.price}\n\nPlease confirm availability and delivery details.`;
+            window.open(`https://wa.me/923447807469?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // Initialize
+        document.getElementById('search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchProducts();
+            }
+        });
+
+        // Add some sample products if none exist
+        if (products.length === 0) {
+            products = [
+                {
+                    id: 1,
+                    name: "Wireless Bluetooth Headphones",
+                    price: "Rs. 2,499",
+                    originalPrice: "Rs. 3,999",
+                    discount: "38% OFF",
+                    description: "High-quality wireless headphones with noise cancellation",
+                    category: "electronics",
+                    image: "https://via.placeholder.com/300x300/2874f0/ffffff?text=Headphones",
+                    sales: 124,
+                    reviewCount: 23,
+                    rating: 4.5,
+                    reviews: generateSampleReviews(23)
+                },
+                {
+                    id: 2,
+                    name: "Men's Running Shoes",
+                    price: "Rs. 3,899",
+                    originalPrice: "Rs. 5,499",
+                    discount: "29% OFF",
+                    description: "Comfortable running shoes for men with extra cushioning",
+                    category: "shoes",
+                    image: "https://via.placeholder.com/300x300/fb641b/ffffff?text=Running+Shoes",
+                    sales: 89,
+                    reviewCount: 15,
+                    rating: 4.2,
+                    reviews: generateSampleReviews(15)
+                }
+            ];
+            localStorage.setItem('products', JSON.stringify(products));
+        }
+    </script>
+</body>
+</html>
